@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+vendor/
+node_modules/
+.next/
+.phpunit.cache/
+.DS_Store
+*.log
+scripts/node_modules/
+scripts/out/
+.phpunit.result.cache
