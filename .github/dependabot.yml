@@ -1,29 +1,69 @@
 version: 2
+
+# Minor and patch updates arrive automatically. Major upgrades that need a deliberate migration are
+# held back here, for example PHPUnit 13 and PHP 8.4+ images, which this project does not target yet.
+# Remove an ignore rule when you are ready to take that migration on.
+
 updates:
   - package-ecosystem: composer
     directory: /services/pathfinder
     schedule: { interval: weekly }
     labels: [dependencies, php]
+    ignore:
+      - dependency-name: phpunit/phpunit
+        update-types: ["version-update:semver-major"]
+      - dependency-name: guzzlehttp/guzzle
+        update-types: ["version-update:semver-major"]
+
   - package-ecosystem: composer
     directory: /services/tutor
     schedule: { interval: weekly }
     labels: [dependencies, php]
+    ignore:
+      - dependency-name: phpunit/phpunit
+        update-types: ["version-update:semver-major"]
+      - dependency-name: guzzlehttp/guzzle
+        update-types: ["version-update:semver-major"]
+
   - package-ecosystem: composer
     directory: /services/gateway
     schedule: { interval: weekly }
     labels: [dependencies, php]
+    ignore:
+      - dependency-name: phpunit/phpunit
+        update-types: ["version-update:semver-major"]
+      - dependency-name: guzzlehttp/guzzle
+        update-types: ["version-update:semver-major"]
+
   - package-ecosystem: npm
     directory: /web
     schedule: { interval: weekly }
     labels: [dependencies, frontend]
+    ignore:
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
+
   - package-ecosystem: docker
     directory: /services
     schedule: { interval: monthly }
     labels: [dependencies, infrastructure]
+    ignore:
+      # The services target PHP 8.3. Moving to a newer PHP is a deliberate change.
+      - dependency-name: php
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+
   - package-ecosystem: docker
     directory: /web
     schedule: { interval: monthly }
     labels: [dependencies, infrastructure]
+    ignore:
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
+
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
