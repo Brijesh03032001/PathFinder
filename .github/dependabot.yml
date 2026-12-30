@@ -1,0 +1,30 @@
+version: 2
+updates:
+  - package-ecosystem: composer
+    directory: /services/pathfinder
+    schedule: { interval: weekly }
+    labels: [dependencies, php]
+  - package-ecosystem: composer
+    directory: /services/tutor
+    schedule: { interval: weekly }
+    labels: [dependencies, php]
+  - package-ecosystem: composer
+    directory: /services/gateway
+    schedule: { interval: weekly }
+    labels: [dependencies, php]
+  - package-ecosystem: npm
+    directory: /web
+    schedule: { interval: weekly }
+    labels: [dependencies, frontend]
+  - package-ecosystem: docker
+    directory: /services
+    schedule: { interval: monthly }
+    labels: [dependencies, infrastructure]
+  - package-ecosystem: docker
+    directory: /web
+    schedule: { interval: monthly }
+    labels: [dependencies, infrastructure]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    labels: [dependencies, ci]

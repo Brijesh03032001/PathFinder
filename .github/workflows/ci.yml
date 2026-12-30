@@ -1,0 +1,135 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  php:
+    name: PHP · ${{ matrix.service }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [pathfinder, tutor, gateway]
+
+    # MySQL is only used by the gateway's integration tests. The other services ignore it.
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: pathlab_test
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot --silent"
+          --health-interval=5s
+          --health-timeout=3s
+          --health-retries=20
+
+    defaults:
+      run:
+        working-directory: services/${{ matrix.service }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pdo_mysql
+          coverage: none
+          tools: composer:v2
+
+      - name: Cache Composer downloads
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/composer
+          key: composer-${{ matrix.service }}-${{ hashFiles(format('services/{0}/composer.lock', matrix.service)) }}
+          restore-keys: composer-${{ matrix.service }}-
+
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Static analysis (PHPStan level 8)
+        run: vendor/bin/phpstan analyse --memory-limit=512M --no-progress
+
+      - name: Tests
+        run: vendor/bin/phpunit
+        env:
+          TEST_DB_DSN: mysql:host=127.0.0.1;port=3306;dbname=pathlab_test;charset=utf8mb4
+          TEST_DB_USER: root
+          TEST_DB_PASSWORD: root
+
+  web:
+    name: Web
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Type check
+        run: npx tsc --noEmit
+      - name: Unit tests
+        run: npm test
+      - name: Build
+        run: npm run build
+
+  stack:
+    name: Full stack smoke test
+    needs: [php, web]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and start every service
+        run: |
+          cp .env.example .env
+          docker compose up -d --build
+
+      - name: Wait until everything reports healthy
+        run: |
+          for i in $(seq 1 60); do
+            body=$(curl -fsS http://localhost:3000/api/status 2>/dev/null || true)
+            if echo "$body" | grep -q '"gateway":"ok"' \
+              && echo "$body" | grep -q '"pathfinder":"ok"' \
+              && echo "$body" | grep -q '"tutor":"ok"' \
+              && echo "$body" | grep -q '"database":"ok"'; then
+              echo "$body"; exit 0
+            fi
+            sleep 5
+          done
+          docker compose ps
+          docker compose logs --tail 80
+          exit 1
+
+      - name: A real route request goes through the whole stack
+        run: |
+          curl -fsS -X POST http://localhost:3000/api/map/route \
+            -H 'content-type: application/json' \
+            -d '{"from":"dal","to":"msy","blocked":["hou"],"trace":false}' \
+            | tee route.json
+          grep -q '"found":true' route.json
+
+      - name: Tear down
+        if: always()
+        run: docker compose down -v
