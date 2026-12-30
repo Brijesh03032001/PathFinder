@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     "Watch BFS, DFS, Dijkstra, A* and Greedy search mazes and the US road network. PHP microservices, Next.js and an AI tutor.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // The theme attribute is set by the inline script before React hydrates, so the markup is expected to differ.
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`} data-theme="dark" suppressHydrationWarning>
