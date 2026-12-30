@@ -7,7 +7,7 @@ RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-in
 COPY ${SERVICE}/ ./
 RUN composer dump-autoload --optimize --classmap-authoritative --no-dev
 
-FROM php:8.3-apache
+FROM php:8.6-apache
 RUN docker-php-ext-install pdo_mysql opcache \
     && a2enmod rewrite headers \
     && sed -ri 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/000-default.conf
