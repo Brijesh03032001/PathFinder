@@ -1,0 +1,130 @@
+name: pathlab
+
+# Start everything:  cp .env.example .env && docker compose up --build
+# Open the app at http://localhost:3000
+
+x-php-service: &php-service
+  restart: unless-stopped
+  security_opt:
+    - no-new-privileges:true
+
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: pathlab
+      MYSQL_USER: pathlab
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-pathlab_dev_password}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_dev_password}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  pathfinder:
+    <<: *php-service
+    build:
+      context: ./services
+      args:
+        SERVICE: pathfinder
+    ports:
+      - "127.0.0.1:8081:80"
+
+  tutor:
+    <<: *php-service
+    build:
+      context: ./services
+      args:
+        SERVICE: tutor
+    environment:
+      PATHFINDER_URL: http://pathfinder
+      REDIS_URL: tcp://redis:6379
+      # Leave LLM_BASE_URL and LLM_MODEL empty to use the provider defaults chosen by the tutor service.
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      NVIDIA_API_KEY: ${NVIDIA_API_KEY:-}
+      WHATSAPP_VERIFY_TOKEN: ${WHATSAPP_VERIFY_TOKEN:-}
+      WHATSAPP_APP_SECRET: ${WHATSAPP_APP_SECRET:-}
+      WHATSAPP_TOKEN: ${WHATSAPP_TOKEN:-}
+      WHATSAPP_PHONE_ID: ${WHATSAPP_PHONE_ID:-}
+    depends_on:
+      redis:
+        condition: service_healthy
+      pathfinder:
+        condition: service_started
+    ports:
+      # Meta calls /webhook/whatsapp here. Expose it with a tunnel (ngrok, cloudflared) or a real domain.
+      - "127.0.0.1:8082:80"
+
+  migrate:
+    build:
+      context: ./services
+      args:
+        SERVICE: gateway
+    command: ["php", "bin/migrate.php"]
+    restart: "no"
+    environment: &db-env
+      DB_DSN: mysql:host=mysql;dbname=pathlab;charset=utf8mb4
+      DB_USER: pathlab
+      DB_PASSWORD: ${MYSQL_PASSWORD:-pathlab_dev_password}
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  gateway:
+    <<: *php-service
+    build:
+      context: ./services
+      args:
+        SERVICE: gateway
+    environment:
+      <<: *db-env
+      PATHFINDER_URL: http://pathfinder
+      TUTOR_URL: http://tutor
+      REDIS_URL: tcp://redis:6379
+      # Set to 1 only when a reverse proxy in front of the web app appends X-Forwarded-For.
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+      # Only needed when another origin calls the gateway directly. The web app proxies, so leave empty.
+      CORS_ORIGIN: ${CORS_ORIGIN:-}
+      RATE_LIMIT_GENERAL: ${RATE_LIMIT_GENERAL:-240}
+      RATE_LIMIT_AI: ${RATE_LIMIT_AI:-30}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      pathfinder:
+        condition: service_started
+      tutor:
+        condition: service_started
+    ports:
+      - "127.0.0.1:8080:80"
+
+  web:
+    build:
+      context: ./web
+    restart: unless-stopped
+    environment:
+      GATEWAY_URL: http://gateway
+    depends_on:
+      - gateway
+    ports:
+      - "3000:3000"
+
+volumes:
+  mysql-data:
