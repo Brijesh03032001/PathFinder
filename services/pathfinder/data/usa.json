@@ -1,0 +1,714 @@
+{
+ "cities": [
+  {
+   "id": "sea",
+   "name": "Seattle",
+   "state": "WA",
+   "lat": 47.6062,
+   "lon": -122.3321
+  },
+  {
+   "id": "pdx",
+   "name": "Portland",
+   "state": "OR",
+   "lat": 45.5152,
+   "lon": -122.6784
+  },
+  {
+   "id": "sfo",
+   "name": "San Francisco",
+   "state": "CA",
+   "lat": 37.7749,
+   "lon": -122.4194
+  },
+  {
+   "id": "sac",
+   "name": "Sacramento",
+   "state": "CA",
+   "lat": 38.5816,
+   "lon": -121.4944
+  },
+  {
+   "id": "lax",
+   "name": "Los Angeles",
+   "state": "CA",
+   "lat": 34.0522,
+   "lon": -118.2437
+  },
+  {
+   "id": "san",
+   "name": "San Diego",
+   "state": "CA",
+   "lat": 32.7157,
+   "lon": -117.1611
+  },
+  {
+   "id": "las",
+   "name": "Las Vegas",
+   "state": "NV",
+   "lat": 36.1699,
+   "lon": -115.1398
+  },
+  {
+   "id": "phx",
+   "name": "Phoenix",
+   "state": "AZ",
+   "lat": 33.4484,
+   "lon": -112.074
+  },
+  {
+   "id": "slc",
+   "name": "Salt Lake City",
+   "state": "UT",
+   "lat": 40.7608,
+   "lon": -111.891
+  },
+  {
+   "id": "boi",
+   "name": "Boise",
+   "state": "ID",
+   "lat": 43.615,
+   "lon": -116.2023
+  },
+  {
+   "id": "den",
+   "name": "Denver",
+   "state": "CO",
+   "lat": 39.7392,
+   "lon": -104.9903
+  },
+  {
+   "id": "abq",
+   "name": "Albuquerque",
+   "state": "NM",
+   "lat": 35.0844,
+   "lon": -106.6504
+  },
+  {
+   "id": "elp",
+   "name": "El Paso",
+   "state": "TX",
+   "lat": 31.7619,
+   "lon": -106.485
+  },
+  {
+   "id": "bil",
+   "name": "Billings",
+   "state": "MT",
+   "lat": 45.7833,
+   "lon": -108.5007
+  },
+  {
+   "id": "chy",
+   "name": "Cheyenne",
+   "state": "WY",
+   "lat": 41.14,
+   "lon": -104.8202
+  },
+  {
+   "id": "oma",
+   "name": "Omaha",
+   "state": "NE",
+   "lat": 41.2565,
+   "lon": -95.9345
+  },
+  {
+   "id": "kci",
+   "name": "Kansas City",
+   "state": "MO",
+   "lat": 39.0997,
+   "lon": -94.5786
+  },
+  {
+   "id": "okc",
+   "name": "Oklahoma City",
+   "state": "OK",
+   "lat": 35.4676,
+   "lon": -97.5164
+  },
+  {
+   "id": "dal",
+   "name": "Dallas",
+   "state": "TX",
+   "lat": 32.7767,
+   "lon": -96.797
+  },
+  {
+   "id": "hou",
+   "name": "Houston",
+   "state": "TX",
+   "lat": 29.7604,
+   "lon": -95.3698
+  },
+  {
+   "id": "sat",
+   "name": "San Antonio",
+   "state": "TX",
+   "lat": 29.4241,
+   "lon": -98.4936
+  },
+  {
+   "id": "msy",
+   "name": "New Orleans",
+   "state": "LA",
+   "lat": 29.9511,
+   "lon": -90.0715
+  },
+  {
+   "id": "mem",
+   "name": "Memphis",
+   "state": "TN",
+   "lat": 35.1495,
+   "lon": -90.049
+  },
+  {
+   "id": "lit",
+   "name": "Little Rock",
+   "state": "AR",
+   "lat": 34.7465,
+   "lon": -92.2896
+  },
+  {
+   "id": "stl",
+   "name": "St. Louis",
+   "state": "MO",
+   "lat": 38.627,
+   "lon": -90.1994
+  },
+  {
+   "id": "msp",
+   "name": "Minneapolis",
+   "state": "MN",
+   "lat": 44.9778,
+   "lon": -93.265
+  },
+  {
+   "id": "chi",
+   "name": "Chicago",
+   "state": "IL",
+   "lat": 41.8781,
+   "lon": -87.6298
+  },
+  {
+   "id": "ind",
+   "name": "Indianapolis",
+   "state": "IN",
+   "lat": 39.7684,
+   "lon": -86.1581
+  },
+  {
+   "id": "dtw",
+   "name": "Detroit",
+   "state": "MI",
+   "lat": 42.3314,
+   "lon": -83.0458
+  },
+  {
+   "id": "cle",
+   "name": "Cleveland",
+   "state": "OH",
+   "lat": 41.4993,
+   "lon": -81.6944
+  },
+  {
+   "id": "cmh",
+   "name": "Columbus",
+   "state": "OH",
+   "lat": 39.9612,
+   "lon": -82.9988
+  },
+  {
+   "id": "cvg",
+   "name": "Cincinnati",
+   "state": "OH",
+   "lat": 39.1031,
+   "lon": -84.512
+  },
+  {
+   "id": "sdf",
+   "name": "Louisville",
+   "state": "KY",
+   "lat": 38.2527,
+   "lon": -85.7585
+  },
+  {
+   "id": "bna",
+   "name": "Nashville",
+   "state": "TN",
+   "lat": 36.1627,
+   "lon": -86.7816
+  },
+  {
+   "id": "atl",
+   "name": "Atlanta",
+   "state": "GA",
+   "lat": 33.749,
+   "lon": -84.388
+  },
+  {
+   "id": "bhm",
+   "name": "Birmingham",
+   "state": "AL",
+   "lat": 33.5186,
+   "lon": -86.8104
+  },
+  {
+   "id": "jax",
+   "name": "Jacksonville",
+   "state": "FL",
+   "lat": 30.3322,
+   "lon": -81.6557
+  },
+  {
+   "id": "mco",
+   "name": "Orlando",
+   "state": "FL",
+   "lat": 28.5383,
+   "lon": -81.3792
+  },
+  {
+   "id": "mia",
+   "name": "Miami",
+   "state": "FL",
+   "lat": 25.7617,
+   "lon": -80.1918
+  },
+  {
+   "id": "tpa",
+   "name": "Tampa",
+   "state": "FL",
+   "lat": 27.9506,
+   "lon": -82.4572
+  },
+  {
+   "id": "clt",
+   "name": "Charlotte",
+   "state": "NC",
+   "lat": 35.2271,
+   "lon": -80.8431
+  },
+  {
+   "id": "rdu",
+   "name": "Raleigh",
+   "state": "NC",
+   "lat": 35.7796,
+   "lon": -78.6382
+  },
+  {
+   "id": "cae",
+   "name": "Columbia",
+   "state": "SC",
+   "lat": 34.0007,
+   "lon": -81.0348
+  },
+  {
+   "id": "ric",
+   "name": "Richmond",
+   "state": "VA",
+   "lat": 37.5407,
+   "lon": -77.436
+  },
+  {
+   "id": "dca",
+   "name": "Washington",
+   "state": "DC",
+   "lat": 38.9072,
+   "lon": -77.0369
+  },
+  {
+   "id": "bwi",
+   "name": "Baltimore",
+   "state": "MD",
+   "lat": 39.2904,
+   "lon": -76.6122
+  },
+  {
+   "id": "phl",
+   "name": "Philadelphia",
+   "state": "PA",
+   "lat": 39.9526,
+   "lon": -75.1652
+  },
+  {
+   "id": "pit",
+   "name": "Pittsburgh",
+   "state": "PA",
+   "lat": 40.4406,
+   "lon": -79.9959
+  },
+  {
+   "id": "nyc",
+   "name": "New York",
+   "state": "NY",
+   "lat": 40.7128,
+   "lon": -74.006
+  },
+  {
+   "id": "bos",
+   "name": "Boston",
+   "state": "MA",
+   "lat": 42.3601,
+   "lon": -71.0589
+  },
+  {
+   "id": "buf",
+   "name": "Buffalo",
+   "state": "NY",
+   "lat": 42.8864,
+   "lon": -78.8784
+  },
+  {
+   "id": "alb",
+   "name": "Albany",
+   "state": "NY",
+   "lat": 42.6526,
+   "lon": -73.7562
+  }
+ ],
+ "roads": [
+  [
+   "sea",
+   "pdx"
+  ],
+  [
+   "pdx",
+   "sac"
+  ],
+  [
+   "pdx",
+   "boi"
+  ],
+  [
+   "sac",
+   "sfo"
+  ],
+  [
+   "sac",
+   "lax"
+  ],
+  [
+   "sfo",
+   "lax"
+  ],
+  [
+   "lax",
+   "san"
+  ],
+  [
+   "lax",
+   "las"
+  ],
+  [
+   "lax",
+   "phx"
+  ],
+  [
+   "san",
+   "phx"
+  ],
+  [
+   "las",
+   "slc"
+  ],
+  [
+   "las",
+   "phx"
+  ],
+  [
+   "boi",
+   "slc"
+  ],
+  [
+   "slc",
+   "den"
+  ],
+  [
+   "slc",
+   "chy"
+  ],
+  [
+   "slc",
+   "bil"
+  ],
+  [
+   "bil",
+   "chy"
+  ],
+  [
+   "bil",
+   "msp"
+  ],
+  [
+   "chy",
+   "den"
+  ],
+  [
+   "chy",
+   "oma"
+  ],
+  [
+   "den",
+   "abq"
+  ],
+  [
+   "den",
+   "kci"
+  ],
+  [
+   "phx",
+   "abq"
+  ],
+  [
+   "phx",
+   "elp"
+  ],
+  [
+   "abq",
+   "elp"
+  ],
+  [
+   "abq",
+   "okc"
+  ],
+  [
+   "elp",
+   "sat"
+  ],
+  [
+   "elp",
+   "dal"
+  ],
+  [
+   "sat",
+   "hou"
+  ],
+  [
+   "sat",
+   "dal"
+  ],
+  [
+   "dal",
+   "hou"
+  ],
+  [
+   "dal",
+   "okc"
+  ],
+  [
+   "dal",
+   "lit"
+  ],
+  [
+   "hou",
+   "msy"
+  ],
+  [
+   "okc",
+   "kci"
+  ],
+  [
+   "okc",
+   "lit"
+  ],
+  [
+   "kci",
+   "oma"
+  ],
+  [
+   "kci",
+   "stl"
+  ],
+  [
+   "oma",
+   "msp"
+  ],
+  [
+   "oma",
+   "chi"
+  ],
+  [
+   "msp",
+   "chi"
+  ],
+  [
+   "stl",
+   "chi"
+  ],
+  [
+   "stl",
+   "ind"
+  ],
+  [
+   "stl",
+   "mem"
+  ],
+  [
+   "lit",
+   "mem"
+  ],
+  [
+   "mem",
+   "bna"
+  ],
+  [
+   "mem",
+   "msy"
+  ],
+  [
+   "mem",
+   "bhm"
+  ],
+  [
+   "bhm",
+   "msy"
+  ],
+  [
+   "bhm",
+   "atl"
+  ],
+  [
+   "bhm",
+   "bna"
+  ],
+  [
+   "chi",
+   "ind"
+  ],
+  [
+   "chi",
+   "dtw"
+  ],
+  [
+   "ind",
+   "cvg"
+  ],
+  [
+   "ind",
+   "cmh"
+  ],
+  [
+   "ind",
+   "sdf"
+  ],
+  [
+   "sdf",
+   "bna"
+  ],
+  [
+   "sdf",
+   "cvg"
+  ],
+  [
+   "cvg",
+   "cmh"
+  ],
+  [
+   "cmh",
+   "cle"
+  ],
+  [
+   "cmh",
+   "pit"
+  ],
+  [
+   "dtw",
+   "cle"
+  ],
+  [
+   "cle",
+   "pit"
+  ],
+  [
+   "cle",
+   "buf"
+  ],
+  [
+   "buf",
+   "alb"
+  ],
+  [
+   "alb",
+   "bos"
+  ],
+  [
+   "alb",
+   "nyc"
+  ],
+  [
+   "nyc",
+   "bos"
+  ],
+  [
+   "nyc",
+   "phl"
+  ],
+  [
+   "phl",
+   "bwi"
+  ],
+  [
+   "bwi",
+   "dca"
+  ],
+  [
+   "dca",
+   "ric"
+  ],
+  [
+   "ric",
+   "rdu"
+  ],
+  [
+   "rdu",
+   "clt"
+  ],
+  [
+   "clt",
+   "atl"
+  ],
+  [
+   "clt",
+   "cae"
+  ],
+  [
+   "cae",
+   "atl"
+  ],
+  [
+   "cae",
+   "jax"
+  ],
+  [
+   "atl",
+   "jax"
+  ],
+  [
+   "atl",
+   "bna"
+  ],
+  [
+   "jax",
+   "mco"
+  ],
+  [
+   "mco",
+   "tpa"
+  ],
+  [
+   "mco",
+   "mia"
+  ],
+  [
+   "tpa",
+   "mia"
+  ],
+  [
+   "phl",
+   "pit"
+  ],
+  [
+   "buf",
+   "pit"
+  ]
+ ]
+}
