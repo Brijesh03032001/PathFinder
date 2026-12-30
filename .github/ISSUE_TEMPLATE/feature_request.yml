@@ -1,0 +1,34 @@
+name: Feature request
+description: Suggest an algorithm, a screen or an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to be able to do?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposed solution
+      description: Sketches, links to papers or other tools are welcome.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - New algorithm
+        - New map or maze feature
+        - AI tutor
+        - WhatsApp
+        - UI / animation
+        - Developer experience
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Can you help?
+      options:
+        - label: I would like to work on this myself
